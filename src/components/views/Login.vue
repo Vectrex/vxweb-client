@@ -1,20 +1,23 @@
 <script setup>
-  import { useAuthStore } from '@/stores/auth.js'
+  import { useAuthStore } from '@/stores/auth'
   import { HomeIcon } from '@heroicons/vue/20/solid'
   import Logo from '@/components/misc/logo.vue'
   import FormTitle from '@/components/views/shared/FormTitle.vue'
   import FormElementGroup from '@/components/views/shared/FormElementGroup.vue'
   import { vxFetch } from '@/composables/useVxFetch'
   import { fetchJson } from '@/util/fetchJson'
-  import { Modal, PasswordInput, SubmitButton, VFocus, VFloatingLabel, VxVueTransition } from 'vx-vue'
+  import VerificationCodeInput from '@/components/app/VerificationCodeInput.vue'
+  import { Confirm, Modal, PasswordInput, SubmitButton, VFocus, VFloatingLabel, VxVueTransition } from 'vx-vue'
   import { ref } from 'vue'
   import router from '@/router'
 
   const emit = defineEmits(['notify', 'fetch-error'])
   const authStore = useAuthStore()
   const form = ref({})
+  const code = ref('')
   const email = ref('')
   const busy = ref(false)
+  const twoFactorDialog = ref(null)
   const showPasswordForgotten = ref(false)
   const disablePasswordReset = JSON.parse((import.meta.env.VITE_DISABLE_PASSWORD_RESET || 'true').toLowerCase())
 
@@ -27,11 +30,25 @@
       busy.value = true
       try {
         const response = await fetchJson(vxFetch('login').post(form.value))
-        if(response?.bearerToken) {
+
+        // 2FA won't provide the bearer token prior to solving the challenge
+
+        if (response?.user?.twoFactorEnabled) {
+          twoFactorDialog.value.open('Anmeldung mit OTP abschließen').
+          then(async() => {
+            const tokenResponse = await fetchJson(vxFetch('2fa/verify').post({ code: code.value, email: response.user.email }))
+            if (tokenResponse.bearerToken) {
+              authStore.authenticate( { ...response, bearerToken: tokenResponse.bearerToken })
+              await router.push({ name: 'dashboard' })
+            } else {
+              emit('notify', response)
+              code.value = ''
+            }
+          }).catch(() => {})
+        } else if(response?.bearerToken) {
           authStore.authenticate(response)
           await router.push({ name: 'articles' })
-        }
-        else {
+        } else {
           emit('notify', response)
         }
       } catch (error) {
@@ -124,5 +141,16 @@
         </div>
       </template>
     </modal>
+
+    <confirm
+      ref="twoFactorDialog"
+      :buttons="[{ class: 'success', label: 'Weiter' }]"
+      :autofocus="false"
+      header-class="text-white bg-success"
+    >
+      <div class="flex flex-col items-center space-y-4">
+        <verification-code-input v-model="code" />
+      </div>
+    </confirm>
   </div>
 </template>

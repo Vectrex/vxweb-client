@@ -34,7 +34,7 @@
     "@vueuse/core": "^15.1.0",
     "dotenv-cli": "^11.1.0",
     "eslint": "^10.17.0",
-    "eslint-plugin-vue": "^10.13.0",
+    "eslint-plugin-vue": "^10.14.0",
     "pinia": "^4.1.1",
     "tailwindcss": "^4.3.5",
     "univar": "^0.2.1",
@@ -42,6 +42,7 @@
     "vite-plugin-vue-devtools": "^8.2.1",
     "vue": "^3.5.48",
     "vue-router": "^5.7.6",
-    "vx-vue": "^1.5.7"
+    "vx-vue": "^1.5.7",
+    "@vectrex/vue-qr-code": "^1.0.0"
   }
 }
