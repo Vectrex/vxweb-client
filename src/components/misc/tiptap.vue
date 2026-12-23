@@ -38,11 +38,8 @@
   const Classes = Extension.create({
     addGlobalAttributes() {
       return [{
-        types: [
-          'paragraph', 'heading', 'hardBreak', 'bulletList', 'orderedList',
-          'listItem', 'bold', 'italic', 'image'
-        ],
-        attributes: { class: { default: null } }
+        types: ['paragraph', 'heading', 'bulletList', 'orderedList', 'listItem', 'image'],
+        attributes: { class: { default: null }, role: { default: null } }
       }]
     }
   })
@@ -60,10 +57,8 @@
         }
       }
     },
-    parseHTML() {
-      return [{ tag: 'svg' }]
-    },
-    renderHTML({ node }) {
+    parseHTML: () => [{ tag: 'svg' }],
+    renderHTML: ({ node }) => {
       const template = document.createElement('template')
       template.innerHTML = node.attrs.markup || '<svg></svg>'
       return template.content.firstElementChild
