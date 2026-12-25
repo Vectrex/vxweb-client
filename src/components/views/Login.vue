@@ -18,6 +18,7 @@
   const email = ref('')
   const busy = ref(false)
   const twoFactorDialog = ref(null)
+  const codeInput = ref(null)
   const showPasswordForgotten = ref(false)
   const disablePasswordReset = JSON.parse((import.meta.env.VITE_DISABLE_PASSWORD_RESET || 'true').toLowerCase())
 
@@ -149,7 +150,7 @@
       header-class="text-white bg-success"
     >
       <div class="flex flex-col items-center space-y-4">
-        <verification-code-input v-model="code" />
+        <verification-code-input ref="codeInput" v-model="code" @complete="codeInput.$el.closest('.confirm-panel')?.querySelector('button').focus()" />
       </div>
     </confirm>
   </div>

@@ -19,7 +19,7 @@ import { ref, watch, nextTick, onMounted, useTemplateRef } from 'vue'
   const updateModel = () => {
     const code = digits.value.join('')
     modelValue.value = code
-    if (code.length === props.length && !code.includes('')) emit('complete', code)
+    if (code.length === props.length && !code.includes(' ')) emit('complete', code)
   }
   const handleInput = async (ndx, e) => {
     const v = e.target.value.replace(/\D/g, '')

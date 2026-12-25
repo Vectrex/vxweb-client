@@ -27,6 +27,7 @@
   const code = ref('')
   const twoFactorDialog = ref(null)
   const confirmDialog = ref(null)
+  const codeInput = ref(null)
 
   const submit = async () => {
     busy.value = true
@@ -112,9 +113,9 @@
     </div>
 
     <divider>2-Faktor-Authentifizierung</divider>
-    <button type="button" :class="['button w-full', form.twoFactorEnabled ? 'alert' : 'success']" @click="form.twoFactorEnabled ? disable2FA() : enable2FA()">
+    <submit-button class="w-full button" :busy="busy" :theme="form.twoFactorEnabled ? 'error' : 'success'" @submit="form.twoFactorEnabled ? disable2FA() : enable2FA()">
       {{ form.twoFactorEnabled ? 'deaktiveren' : 'aktivieren' }}
-    </button>
+    </submit-button>
     <div v-if="!form.twoFactorEnabled" class="rounded bg-success/10 px-4 py-2 text-sm leading-6">
       Die 2-Faktor-Authentifizierung wird mittels OTP (One Time Password) sichergestellt. Sie benötigen dazu eine Authenticator-App auf ihrem Smartphone.
       Etwa <a class="font-bold text-success" href="https://play.google.com/store/apps/details?id=org.liberty.android.freeotpplus" target="_blank">FreeOTP+</a>,
@@ -126,7 +127,7 @@
       ref="twoFactorDialog"
       :buttons="[
         { label: '2FA aktivieren', value: true, class: 'success' },
-        { label: 'Abbrechen', value: false }
+        { label: 'Abbrechen', value: false, class: 'cancel' }
       ]"
       :autofocus="false"
       header-class="text-white bg-success"
@@ -134,15 +135,15 @@
       <div class="flex flex-col items-center space-y-4">
         <qr-code v-if="otpUrl" :text="otpUrl" class="w-full" />
         <div>Scanne den Code mit deiner Authentifizierungs-App und gib den 6-stelligen Zahlencode unten ein.</div>
-        <verification-code-input v-model="code" />
+        <verification-code-input ref="codeInput" v-model="code" @complete="codeInput.$el.closest('.confirm-panel')?.querySelector('button').focus()" />
       </div>
     </confirm>
 
     <confirm
       ref="confirmDialog"
       :buttons="[
-        { label: '2FA deaktiveren', value: true, class: 'alert' },
-        { label: 'Abbrechen', value: false }
+        { label: '2FA deaktiveren', value: true, class: 'error' },
+        { label: 'Abbrechen', value: false, class: 'cancel' }
       ]"
       header-class="text-white bg-error"
     >
