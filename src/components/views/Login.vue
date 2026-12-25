@@ -37,7 +37,7 @@
         if (response?.user?.twoFactorEnabled) {
           twoFactorDialog.value.open('Anmeldung mit OTP abschließen').
           then(async() => {
-            const tokenResponse = await fetchJson(vxFetch('2fa/verify').post({ code: code.value, email: response.user.email }))
+            const tokenResponse = await fetchJson(vxFetch('2fa/verify').post({ code: code.value, username: response.user.username }))
             if (tokenResponse.bearerToken) {
               authStore.authenticate( { ...response, bearerToken: tokenResponse.bearerToken })
               await router.push({ name: 'dashboard' })
