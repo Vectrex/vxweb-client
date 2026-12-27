@@ -113,16 +113,17 @@
     </div>
 
     <divider>2-Faktor-Authentifizierung</divider>
-    <submit-button class="w-full button" :busy="busy" :theme="form.twoFactorEnabled ? 'error' : 'success'" @submit="form.twoFactorEnabled ? disable2FA() : enable2FA()">
-      {{ form.twoFactorEnabled ? 'deaktiveren' : 'aktivieren' }}
-    </submit-button>
-    <div v-if="!form.twoFactorEnabled" class="rounded bg-success/10 px-4 py-2 text-sm leading-6">
-      Die 2-Faktor-Authentifizierung wird mittels OTP (One Time Password) sichergestellt. Sie benötigen dazu eine Authenticator-App auf ihrem Smartphone.
-      Etwa <a class="font-bold text-success" href="https://play.google.com/store/apps/details?id=org.liberty.android.freeotpplus" target="_blank">FreeOTP+</a>,
-      <a class="font-bold text-success" href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank">Google Authenticator</a> oder
-      <a class="font-bold text-success" href="https://apps.apple.com/at/app/otp-auth/id659877384" target="_blank">OTP Auth</a>.
-    </div>
-
+    <template v-if="form.twoFactorEnabled !== undefined">
+      <submit-button class="w-full button" :busy="busy" :theme="form.twoFactorEnabled ? 'error' : 'success'" @submit="form.twoFactorEnabled ? disable2FA() : enable2FA()">
+        {{ form.twoFactorEnabled ? 'deaktiveren' : 'aktivieren' }}
+      </submit-button>
+      <div v-if="!form.twoFactorEnabled" class="rounded bg-success/10 px-4 py-2 text-sm leading-6">
+        Die 2-Faktor-Authentifizierung wird mittels OTP (One Time Password) sichergestellt. Sie benötigen dazu eine Authenticator-App auf ihrem Smartphone.
+        Etwa <a class="font-bold text-success" href="https://play.google.com/store/apps/details?id=org.liberty.android.freeotpplus" target="_blank">FreeOTP+</a>,
+        <a class="font-bold text-success" href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank">Google Authenticator</a> oder
+        <a class="font-bold text-success" href="https://apps.apple.com/at/app/otp-auth/id659877384" target="_blank">OTP Auth</a>.
+      </div>
+    </template>
     <confirm
       ref="twoFactorDialog"
       :buttons="[
