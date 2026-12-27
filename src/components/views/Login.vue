@@ -40,9 +40,9 @@
             const tokenResponse = await fetchJson(vxFetch('2fa/verify').post({ code: code.value, username: response.user.username }))
             if (tokenResponse.bearerToken) {
               authStore.authenticate( { ...response, bearerToken: tokenResponse.bearerToken })
-              await router.push({ name: 'dashboard' })
+              await router.push({ name: 'articles' })
             } else {
-              emit('notify', response)
+              emit('notify', tokenResponse)
               code.value = ''
             }
           }).catch(() => {})
