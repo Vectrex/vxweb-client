@@ -30,6 +30,7 @@
     "@tiptap/extension-text": "^3.35.3",
     "@tiptap/pm": "^3.35.3",
     "@tiptap/vue-3": "^3.35.3",
+    "@vectrex/vue-qr-code": "^1.0.1",
     "@vitejs/plugin-vue": "^6.1.2",
     "@vueuse/core": "^15.1.0",
     "dotenv-cli": "^11.1.0",
@@ -38,11 +39,10 @@
     "pinia": "^4.1.1",
     "tailwindcss": "^4.3.5",
     "univar": "^0.2.1",
-    "vite": "^8.4.5",
+    "vite": "^8.4.6",
     "vite-plugin-vue-devtools": "^8.2.1",
     "vue": "^3.5.48",
-    "vue-router": "^5.7.6",
-    "vx-vue": "^1.5.7",
-    "@vectrex/vue-qr-code": "^1.0.0"
+    "vue-router": "^5.7.7",
+    "vx-vue": "^1.5.7"
   }
 }
