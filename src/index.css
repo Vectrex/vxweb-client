@@ -99,6 +99,15 @@
     &.cancel {
         @apply bg-slate-300 hover:bg-slate-200 focus:ring-slate-200 text-slate-800;
     }
+    &.primary {
+        @apply bg-vxvue-700 hover:bg-vxvue-600 focus:ring-vxvue-600 text-white;
+    }
+    &.success {
+        @apply bg-success text-white hover:bg-success-700 focus:ring-success
+    }
+    &.error {
+        @apply bg-error text-error-50 hover:bg-error-600 focus:ring-error-600
+    }
 }
 
 @utility disabled {

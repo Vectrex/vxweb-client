@@ -13,6 +13,7 @@
   import Link from '@tiptap/extension-link'
   import Image from '@tiptap/extension-image'
   import Heading from '@tiptap/extension-heading'
+  import { Extension, Node } from '@tiptap/core'
   import {
     ArrowUturnLeftIcon,
     ArrowUturnRightIcon,
@@ -34,8 +35,39 @@
   const showModal = ref(false)
   const onlyImages = ref(false)
   const linkData = ref({})
+  const Classes = Extension.create({
+    addGlobalAttributes() {
+      return [{
+        types: ['paragraph', 'heading', 'bulletList', 'orderedList', 'listItem', 'image'],
+        attributes: { class: { default: null }, role: { default: null } }
+      }]
+    }
+  })
+  const Svg = Node.create({
+    name: 'svg',
+    group: 'inline',
+    inline: true,
+    atom: true,
+    addAttributes() {
+      return {
+        markup: {
+          default: null,
+          rendered: false,
+          parseHTML: element => element.outerHTML
+        }
+      }
+    },
+    parseHTML: () => [{ tag: 'svg' }],
+    renderHTML: ({ node }) => {
+      const template = document.createElement('template')
+      template.innerHTML = node.attrs.markup || '<svg></svg>'
+      return template.content.firstElementChild
+    }
+  })
   const editor = new Editor({
     extensions: [
+      Classes,
+      Svg,
       Document,
       Text,
       Paragraph,
@@ -94,7 +126,7 @@
     showModal.value = false
   }
 
-  watch (model, v => { if(editor.getHTML() !== v) { editor.commands.setContent(v, false) }})
+  watch (model, v => { if(editor.getHTML() !== v) { editor.commands.setContent(v, { emitUpdate: false }) }})
   onBeforeUnmount(() => editor.destroy())
 </script>
 
